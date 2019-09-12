@@ -51,4 +51,32 @@ Unity uses a custom RAW raster file heightmap.
 17. Drag `11_splatmap.png` to **_Newsplat_** field, click **_Replace_**
 18. You should see your Terrain textured.
 
+# Buildings
+## Requirements
+The FME script preparing the buildings for Unity are meant to load a LOD2 CityGML building dataset or similar. You'll need at least:
+* Ground surface
+* Walls
+* Roof
+
+If you already have a clean and textured dataset, it's better not use FME to import it. Just translate your coordinates to Unity coordinates.
+
+## Importing the data
+1. Open the workbench located at `import/02_buildings/00_SHPtoOBJ.fmw`
+3. Replace the SHAPEFILE **_Reader_** with your own 3D polygons
+4. Edit destination path, create a new folder inside your Unity Assets folder and name it `Models`
+5. Press play. 3DS files should appear in **_Models_** folder
+6. In Unity, drag buildings from **_Project_** panel and drop them in **_Hierarchy_** panel. Don't drop them in the Scene directly. Dropping things in Scene require their **_transform_** to be reset if you want to control position with original coordinates.
+
+# TreeInstances
+You can import trees, streetlights or any vertical prefab of your choice as a TreeInstance on Terrain. To do so, two FME scripts are provided:
+* `import/03_trees/00_Trees2JSON.fmw`
+* `import/04_streetlights/00_StreetLights2JSON.fmw`
+
+There are not common models handling trees so adapt these scripts to your needs. Check carefully the resulting JSON provided here:
+* `unity/Assets/Editor/trees.json`
+* `unity/Assets/Editor/streetlights.json`
+
+Your JSON should look like that. Take care, coordinates are relative to Terrain: their values go from 0 to 1
+
+When your JSON is ready copy the `unity/Assets/Editor/TreeImporter.cs` into your _**Assets/Editor**_ folder, a menu **_SITN_** should appear allowing trees to be imported.
 
