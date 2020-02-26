@@ -11,7 +11,7 @@ You can follow this guide with provided sample data or use your own data. There'
 ## Requirements
 In order to create a terrain you'll need:
 * A DEM raster
-* A clean landcover vector file (no holes, no overlaps)
+* A clean landcover 2D vector file (no holes, no overlaps)
 
 ## Importing the data
 
